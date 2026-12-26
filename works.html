@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#ffe8d6">
+    <meta name="description" content="آرشیو رسمی موسیقی احمد رضایی">
+    <title>آرشیو موسیقی | احمد رضایی</title>
+    <link rel="stylesheet" href="./style.css">
+    <script src="./script.js" defer></script>
+</head>
+
+<body>
+
+<header class="header wrap">
+    <button class="menu-open" type="button"
+        aria-label="باز کردن منو"
+        aria-controls="main-menu"
+        aria-expanded="false">☰</button>
+
+    <a class="brand" href="./works.html">
+        <b>احمد رضایی</b>
+        <small>وب‌سایت رسمی</small>
+    </a>
+</header>
+
+<main class="wrap works">
+
+    <section class="works-intro">
+    </section>
+
+    <section class="catalog-section section"
+        id="music-catalog-section"
+        aria-labelledby="music-catalog-title">
+
+        <header class="section-head">
+            <small>مجموعه آثار</small>
+            <h2 id="music-catalog-title">آرشیو موسیقی احمد رضایی</h2>
+            <p>آهنگ‌ها و آثار منتشرشده</p>
+        </header>
+
+        <div class="catalog" id="music-catalog" aria-live="polite">
+            <p>در حال بارگذاری آرشیو...</p>
+        </div>
+
+    </section>
+
+    <a class="text-link" href="#music-catalog-section">↑ بازگشت به آرشیو موسیقی</a>
+
+</main>
+
+<footer class="footer wrap">
+    <b>احمد رضایی</b>
+    <p>وب‌سایت رسمی</p>
+
+    <div class="footer-social" aria-label="شبکه‌های اجتماعی احمد رضایی">
+    <a href="https://www.instagram.com/ahmad.rezaeimusic/"
+       target="_blank" rel="noopener noreferrer"
+       aria-label="Instagram احمد رضایی">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="5"
+                  fill="none" stroke="currentColor" stroke-width="2"/>
+            <circle cx="12" cy="12" r="4"
+                    fill="none" stroke="currentColor" stroke-width="2"/>
+            <circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/>
+        </svg>
+    </a>
+
+    <a href="https://www.youtube.com/results?search_query=%D8%A7%D8%AD%D9%85%D8%AF+%D8%B1%D8%B6%D8%A7%DB%8C%DB%8C"
+       target="_blank" rel="noopener noreferrer"
+       aria-label="YouTube احمد رضایی">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M23 7a3 3 0 0 0-2-2C19 4.5 12 4.5 12 4.5s-7 0-9 .5A3 3 0 0 0 1 7a30 30 0 0 0 0 10 3 3 0 0 0 2 2c2 .5 9 .5 9 .5s7 0 9-.5a3 3 0 0 0 2-2 30 30 0 0 0 0-10Z" fill="#e62117"/>
+            <path d="m10 8 6 4-6 4Z" fill="white"/>
+        </svg>
+    </a>
+</div>
+<small class="copyright-notice">
+        © ۱۴۰۵ احمد رضایی.
+        کلیه حقوق مادی و معنوی آثار موسیقایی و محتوای هنری رسمی احمد رضایی متعلق به ایشان است.
+        هرگونه تکثیر، بازنشر یا استفاده تجاری از این آثار بدون اجازه کتبی صاحب حقوق ممنوع است.
+        تمامی حقوق محفوظ است.
+    </small>
+</footer>
+
+<div class="overlay" id="main-menu" aria-hidden="true" inert>
+
+    <div class="overlay-top wrap">
+        <b>احمد رضایی</b>
+        <button class="menu-close" type="button"
+            aria-label="بستن منو">×</button>
+    </div>
+
+    <div class="menu-body wrap">
+        <small>منوی وب‌سایت</small>
+        <h2>به کجا می‌رویم؟</h2>
+
+        <nav aria-label="منوی آرشیو">
+    <a href="#music-catalog-section">
+        <em>۰۱</em>
+        آرشیو موسیقی
+        <span>↓</span>
+    </a>
+</nav>
+    </div>
+
+    <small class="overlay-foot">احمد رضایی · وب‌سایت رسمی</small>
+
+</div>
+
+<script src="./music-player.js" defer></script>
+
+</body>
+</html>

@@ -1,168 +1,177 @@
 {
-    "artist":  "احمد رضایی",
-    "songs":  [
-                  {
-                      "id":  "az-in-baad",
-                      "title":  "از این بعد",
-                      "releaseYear":  "",
-                      "releaseDate":  "",
-                      "cover":  "./assets/images/covers/az-in-baad.jpg",
-                      "audioUrl":  "./assets/audio/az-in-baad.mp3",
-                      "downloadUrl":  "./assets/audio/az-in-baad.mp3"
-                  },
-                  {
-                      "id":  "song-001",
-                      "title":  "خلیج فارس",
-                      "releaseYear":  null,
-                      "releaseDate":  null,
-                      "cover":  "./assets/images/covers/khaleej-fars.jpg",
-                      "audioUrl":  "./assets/audio/khaleej-fars.mp3",
-                      "downloadUrl":  "./assets/audio/khaleej-fars.mp3"
-                  },
-                  {
-                      "id":  "boghz",
-                      "title":  "بغض",
-                      "releaseYear":  "",
-                      "releaseDate":  "",
-                      "cover":  "./assets/images/covers/boghz.JPG",
-                      "audioUrl":  "./assets/audio/boghz.mp3",
-                      "downloadUrl":  "./assets/audio/boghz.mp3"
-                  },
-                  {
-                      "id":  "song-002",
-                      "title":  "دیر",
-                      "releaseYear":  null,
-                      "releaseDate":  null,
-                      "cover":  "./assets/images/covers/dir.jpg",
-                      "audioUrl":  "./assets/audio/dir.mp3",
-                      "downloadUrl":  "./assets/audio/dir.mp3"
-                  },
-                  {
-                      "id":  "song-003",
-                      "title":  "یه بندری",
-                      "releaseYear":  null,
-                      "releaseDate":  null,
-                      "cover":  "./assets/images/covers/ye-bandari.jpg",
-                      "audioUrl":  "./assets/audio/ye-bandari.mp3",
-                      "downloadUrl":  "./assets/audio/ye-bandari.mp3"
-                  },
-                  {
-                      "id":  "song-004",
-                      "title":  "یکی دگه",
-                      "releaseYear":  null,
-                      "releaseDate":  null,
-                      "cover":  "./assets/images/covers/yeki-degeh.jpg",
-                      "audioUrl":  "./assets/audio/yeki-degeh.mp3",
-                      "downloadUrl":  "./assets/audio/yeki-degeh.mp3"
-                  },
-                  {
-                      "id":  "song-005",
-                      "title":  "رسالت",
-                      "releaseYear":  null,
-                      "releaseDate":  null,
-                      "cover":  "./assets/images/covers/resalat.jpg",
-                      "audioUrl":  "./assets/audio/resalat.mp3",
-                      "downloadUrl":  "./assets/audio/resalat.mp3"
-                  },
-                  {
-                      "id":  "song-006",
-                      "title":  "آخه دیوونم",
-                      "releaseYear":  null,
-                      "releaseDate":  null,
-                      "cover":  "./assets/images/covers/akhe-divoonam.jpg",
-                      "audioUrl":  "./assets/audio/akhe-divoonam.mp3",
-                      "downloadUrl":  "./assets/audio/akhe-divoonam.mp3"
-                  },
-                  {
-                      "id":  "song-007",
-                      "title":  "بی‌وفا",
-                      "releaseYear":  null,
-                      "releaseDate":  null,
-                      "cover":  "./assets/images/covers/bi-vafa.jpg",
-                      "audioUrl":  "./assets/audio/bi-vafa.mp3",
-                      "downloadUrl":  "./assets/audio/bi-vafa.mp3"
-                  },
-                  {
-                      "id":  "song-008",
-                      "title":  "کوچه",
-                      "releaseYear":  null,
-                      "releaseDate":  null,
-                      "cover":  "./assets/images/covers/koocheh.jpg",
-                      "audioUrl":  "./assets/audio/koocheh.mp3",
-                      "downloadUrl":  "./assets/audio/koocheh.mp3"
-                  },
-                  {
-                      "id":  "song-009",
-                      "title":  "هرمز",
-                      "releaseYear":  null,
-                      "releaseDate":  null,
-                      "cover":  "./assets/images/covers/hormoz.jpg",
-                      "audioUrl":  "./assets/audio/hormoz.mp3",
-                      "downloadUrl":  "./assets/audio/hormoz.mp3"
-                  },
-                  {
-                      "id":  "ghasam",
-                      "title":  "قسم",
-                      "artist":  "احمد رضایی",
-                      "releaseYear":  "",
-                      "releaseDate":  "",
-                      "cover":  "./assets/images/covers/ghasam.jpg",
-                      "audioUrl":  "./assets/audio/ghasam.mp3",
-                      "downloadUrl":  "./assets/audio/ghasam.mp3"
-                  },
-                  {
-                      "id":  "khianat",
-                      "title":  "خیانت",
-                      "releaseYear":  "",
-                      "releaseDate":  "",
-                      "cover":  "./assets/images/covers/khianat.jpg",
-                      "audioUrl":  "./assets/audio/khianat.mp3",
-                      "downloadUrl":  "./assets/audio/khaleej-fars.mp3"
-                  },
-                  {
-                      "id":  "rooz-barooni",
-                      "title":  "روز بارونی",
-                      "releaseYear":  "",
-                      "releaseDate":  "",
-                      "cover":  "./assets/images/covers/rooz-barooni.jpg",
-                      "audioUrl":  "./assets/audio/rooz-barooni.mp3",
-                      "downloadUrl":  "./assets/audio/khaleej-fars.mp3"
-                  },
-                  {
-                      "id":  "kaghazi",
-                      "title":  "کاغذی",
-                      "releaseYear":  "",
-                      "releaseDate":  "",
-                      "cover":  "./assets/images/covers/kaghazi.jpg",
-                      "audioUrl":  "./assets/audio/kaghazi.mp3",
-                      "downloadUrl":  "./assets/audio/kaghazi.mp3"
-                  },
-                  {
-                      "id":  "rezayat",
-                      "title":  "رضایت",
-                      "releaseYear":  "",
-                      "releaseDate":  "",
-                      "cover":  "./assets/images/covers/rezayat.jpg",
-                      "audioUrl":  "./assets/audio/rezayat.mp3",
-                      "downloadUrl":  "./assets/audio/rezayat.mp3"
-                  },
-                  {
-                      "id":  "kashti-nooh",
-                      "title":  "کشتی نوح",
-                      "releaseYear":  "",
-                      "releaseDate":  "",
-                      "cover":  "./assets/images/covers/kashti-nooh.jpg",
-                      "audioUrl":  "./assets/audio/kashti-nooh.mp3",
-                      "downloadUrl":  "./assets/audio/kashti-nooh.mp3"
-                  },
-                  {
-                      "id":  "afsordegi",
-                      "title":  "افسردگی",
-                      "releaseYear":  "",
-                      "releaseDate":  "",
-                      "cover":  "./assets/images/covers/afsordegi.JPG",
-                      "audioUrl":  "./assets/audio/afsordegi.mp3",
-                      "downloadUrl":  "./assets/audio/afsordegi.mp3"
-                  }
-              ]
+    "artist": "احمد رضایی",
+    "songs": [
+        {
+            "id": "az-in-baad",
+            "title": "از این بعد",
+            "releaseYear": "",
+            "releaseDate": "",
+            "cover": "./assets/images/covers/az-in-baad.jpg",
+            "audioUrl": "./assets/audio/az-in-baad.mp3",
+            "downloadUrl": "./assets/audio/az-in-baad.mp3"
+        },
+        {
+            "id": "song-001",
+            "title": "خلیج فارس",
+            "releaseYear": null,
+            "releaseDate": null,
+            "cover": "./assets/images/covers/khaleej-fars.jpg",
+            "audioUrl": "./assets/audio/khaleej-fars.mp3",
+            "downloadUrl": "./assets/audio/khaleej-fars.mp3"
+        },
+        {
+            "id": "boghz",
+            "title": "بغض",
+            "releaseYear": "",
+            "releaseDate": "",
+            "cover": "./assets/images/covers/boghz.JPG",
+            "audioUrl": "./assets/audio/boghz.mp3",
+            "downloadUrl": "./assets/audio/boghz.mp3"
+        },
+        {
+            "id": "song-002",
+            "title": "دیر",
+            "releaseYear": null,
+            "releaseDate": null,
+            "cover": "./assets/images/covers/dir.jpg",
+            "audioUrl": "./assets/audio/dir.mp3",
+            "downloadUrl": "./assets/audio/dir.mp3"
+        },
+        {
+            "id": "song-003",
+            "title": "یه بندری",
+            "releaseYear": null,
+            "releaseDate": null,
+            "cover": "./assets/images/covers/ye-bandari.jpg",
+            "audioUrl": "./assets/audio/ye-bandari.mp3",
+            "downloadUrl": "./assets/audio/ye-bandari.mp3"
+        },
+        {
+            "id": "song-004",
+            "title": "یکی دگه",
+            "releaseYear": null,
+            "releaseDate": null,
+            "cover": "./assets/images/covers/yeki-degeh.jpg",
+            "audioUrl": "./assets/audio/yeki-degeh.mp3",
+            "downloadUrl": "./assets/audio/yeki-degeh.mp3"
+        },
+        {
+            "id": "song-005",
+            "title": "رسالت",
+            "releaseYear": null,
+            "releaseDate": null,
+            "cover": "./assets/images/covers/resalat.jpg",
+            "audioUrl": "./assets/audio/resalat.mp3",
+            "downloadUrl": "./assets/audio/resalat.mp3"
+        },
+        {
+            "id": "song-006",
+            "title": "آخه دیوونم",
+            "releaseYear": null,
+            "releaseDate": null,
+            "cover": "./assets/images/covers/akhe-divoonam.jpg",
+            "audioUrl": "./assets/audio/akhe-divoonam.mp3",
+            "downloadUrl": "./assets/audio/akhe-divoonam.mp3"
+        },
+        {
+            "id": "song-007",
+            "title": "بی‌وفا",
+            "releaseYear": null,
+            "releaseDate": null,
+            "cover": "./assets/images/covers/bi-vafa.jpg",
+            "audioUrl": "./assets/audio/bi-vafa.mp3",
+            "downloadUrl": "./assets/audio/bi-vafa.mp3"
+        },
+        {
+            "id": "song-008",
+            "title": "کوچه",
+            "releaseYear": null,
+            "releaseDate": null,
+            "cover": "./assets/images/covers/koocheh.jpg",
+            "audioUrl": "./assets/audio/koocheh.mp3",
+            "downloadUrl": "./assets/audio/koocheh.mp3"
+        },
+        {
+            "id": "song-009",
+            "title": "هرمز",
+            "releaseYear": null,
+            "releaseDate": null,
+            "cover": "./assets/images/covers/hormoz.jpg",
+            "audioUrl": "./assets/audio/hormoz.mp3",
+            "downloadUrl": "./assets/audio/hormoz.mp3"
+        },
+        {
+            "id": "ghasam",
+            "title": "قسم",
+            "artist": "احمد رضایی",
+            "releaseYear": "",
+            "releaseDate": "",
+            "cover": "./assets/images/covers/ghasam.jpg",
+            "audioUrl": "./assets/audio/ghasam.mp3",
+            "downloadUrl": "./assets/audio/ghasam.mp3"
+        },
+        {
+            "id": "khianat",
+            "title": "خیانت",
+            "releaseYear": "",
+            "releaseDate": "",
+            "cover": "./assets/images/covers/khianat.jpg",
+            "audioUrl": "./assets/audio/khianat.mp3",
+            "downloadUrl": "./assets/audio/khaleej-fars.mp3"
+        },
+        {
+            "id": "rooz-barooni",
+            "title": "روز بارونی",
+            "releaseYear": "",
+            "releaseDate": "",
+            "cover": "./assets/images/covers/rooz-barooni.jpg",
+            "audioUrl": "./assets/audio/rooz-barooni.mp3",
+            "downloadUrl": "./assets/audio/khaleej-fars.mp3"
+        },
+        {
+            "id": "kaghazi",
+            "title": "کاغذی",
+            "releaseYear": "",
+            "releaseDate": "",
+            "cover": "./assets/images/covers/kaghazi.jpg",
+            "audioUrl": "./assets/audio/kaghazi.mp3",
+            "downloadUrl": "./assets/audio/kaghazi.mp3"
+        },
+        {
+            "id": "rezayat",
+            "title": "رضایت",
+            "releaseYear": "",
+            "releaseDate": "",
+            "cover": "./assets/images/covers/rezayat.jpg",
+            "audioUrl": "./assets/audio/rezayat.mp3",
+            "downloadUrl": "./assets/audio/rezayat.mp3"
+        },
+        {
+            "id": "kashti-nooh",
+            "title": "کشتی نوح",
+            "releaseYear": "",
+            "releaseDate": "",
+            "cover": "./assets/images/covers/kashti-nooh.jpg",
+            "audioUrl": "./assets/audio/kashti-nooh.mp3",
+            "downloadUrl": "./assets/audio/kashti-nooh.mp3"
+        },
+        {
+            "id": "afsordegi",
+            "title": "افسردگی",
+            "releaseYear": "",
+            "releaseDate": "",
+            "cover": "./assets/images/covers/afsordegi.JPG",
+            "audioUrl": "./assets/audio/afsordegi.mp3",
+            "downloadUrl": "./assets/audio/afsordegi.mp3"
+        },
+        {
+            "id": "do-nafareh",
+            "title": "دو نفره",
+            "releaseYear": "",
+            "releaseDate": "",
+            "cover": "./assets/images/covers/do-nafareh.JPG",
+            "audioUrl": "./assets/audio/do-nafareh.mp3",
+            "downloadUrl": "./assets/audio/do-nafareh.mp3"
+        }
+    ]
 }

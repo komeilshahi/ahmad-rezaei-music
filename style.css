@@ -1332,3 +1332,8 @@ blockquote {
     box-shadow: var(--shadow-md);
     border-color: var(--accent);
 }
+
+/* HIDE_MENU_OPEN_ON_WORKS_ARCHIVE */
+.menu-open {
+    display: none !important;
+}

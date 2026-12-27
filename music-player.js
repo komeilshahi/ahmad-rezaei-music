@@ -1,23 +1,24 @@
 document.addEventListener("DOMContentLoaded", async () => {
     const catalog = document.querySelector("#music-catalog");
-
     if (!catalog) return;
 
     try {
-        const response = await fetch("./data/songs.json");
+        // Use a versioned URL and bypass browser/CDN cache so new tracks appear.
+        const songsUrl = new URL("./data/songs.json", document.baseURI);
+        songsUrl.searchParams.set("v", "20261227-archive-refresh-2");
+
+        const response = await fetch(songsUrl.toString(), {
+            cache: "no-store"
+        });
 
         if (!response.ok) {
-            throw new Error("خطا در دریافت اطلاعات آهنگ‌ها");
+            throw new Error(`دریافت فهرست آهنگ‌ها ناموفق بود (HTTP ${response.status})`);
         }
 
         const data = await response.json();
 
         if (!Array.isArray(data.songs) || data.songs.length === 0) {
-            catalog.innerHTML = `
-                <p class="empty-message">
-                    آرشیو موسیقی به‌زودی تکمیل می‌شود.
-                </p>
-            `;
+            catalog.innerHTML = '<p class="empty-message">آرشیو موسیقی به‌زودی تکمیل می‌شود.</p>';
             return;
         }
 
@@ -26,71 +27,48 @@ document.addEventListener("DOMContentLoaded", async () => {
                 <img
                     src="${song.cover || "./assets/images/covers/default.jpg"}"
                     alt="جلد آهنگ ${song.title}"
+                    loading="lazy"
                 >
-
                 <h3>${song.title}</h3>
                 ${song.releaseYear ? `<p>${song.releaseYear}</p>` : ""}
-
-                ${
-                    song.audioUrl
+                ${song.audioUrl
                     ? `<audio controls preload="none" src="${song.audioUrl}"></audio>`
-                    : `<p>فایل صوتی هنوز اضافه نشده است.</p>`
+                    : "<p>فایل صوتی هنوز اضافه نشده است.</p>"
                 }
             </article>
         `).join("");
 
-        // AUTO NEXT PLAYBACK V1
-        const audioPlayers = Array.from(
-            catalog.querySelectorAll("audio")
-        );
+        const audioPlayers = Array.from(catalog.querySelectorAll("audio"));
 
         audioPlayers.forEach((player, index) => {
-
-            // Only one song plays at a time.
             player.addEventListener("play", () => {
-
                 audioPlayers.forEach(other => {
-                    if (other !== player) {
-                        other.pause();
-                    }
+                    if (other !== player) other.pause();
                 });
-
-                const notice = catalog.querySelector(".autoplay-notice");
-                if (notice) notice.remove();
             });
 
-            // Automatically start the next song when this one ends.
             player.addEventListener("ended", async () => {
+                if (!audioPlayers.length) return;
 
-                if (audioPlayers.length === 0) return;
-
-                const nextIndex = (index + 1) % audioPlayers.length;
-                const nextPlayer = audioPlayers[nextIndex];
-
+                const nextPlayer = audioPlayers[(index + 1) % audioPlayers.length];
                 try {
                     nextPlayer.currentTime = 0;
                     await nextPlayer.play();
-
                 } catch (playError) {
-
                     console.warn("Auto-next playback blocked:", playError);
-
                     let notice = catalog.querySelector(".autoplay-notice");
-
                     if (!notice) {
                         notice = document.createElement("p");
                         notice.className = "autoplay-notice";
                         notice.setAttribute("role", "status");
                         catalog.prepend(notice);
                     }
-
-                    notice.textContent =
-                        "برای ادامه پخش، دکمه پخش آهنگ بعدی را لمس کنید.";
+                    notice.textContent = "برای ادامه پخش، دکمه پخش آهنگ بعدی را لمس کنید.";
                 }
             });
         });
     } catch (error) {
         console.error("Music archive error:", error);
-        catalog.textContent = "دریافت آرشیو موسیقی با خطا مواجه شد.";
+        catalog.textContent = "دریافت آرشیو موسیقی با خطا مواجه شد. صفحه را تازه‌سازی کنید.";
     }
 });

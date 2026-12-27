@@ -154,6 +154,15 @@
             "cover": "./assets/images/covers/kashti-nooh.jpg",
             "audioUrl": "./assets/audio/kashti-nooh.mp3",
             "downloadUrl": "./assets/audio/kashti-nooh.mp3"
+        },
+        {
+            "id": "afsordegi",
+            "title": "افسردگی",
+            "releaseYear": "",
+            "releaseDate": "",
+            "cover": "./assets/images/covers/afsordegi.JPG",
+            "audioUrl": "./assets/audio/afsordegi.mp3",
+            "downloadUrl": "./assets/audio/afsordegi.mp3"
         }
     ]
 }

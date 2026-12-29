@@ -1519,3 +1519,20 @@ blockquote {
         transition: none;
     }
 }
+
+/* NATIVE AUDIO PLAYER - replaces the floating custom player */
+.catalog-section .catalog .track-card audio,
+.track-card audio {
+    display: block !important;
+    width: 100%;
+    max-width: 100%;
+    min-height: 42px;
+    margin-top: auto;
+    border-radius: 12px;
+    accent-color: #0e8584;
+}
+
+.track-play-button,
+.floating-music-player {
+    display: none !important;
+}

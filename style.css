@@ -1183,7 +1183,7 @@ blockquote {
         display: grid;
 
         grid-template-columns: 104px minmax(0, 1fr);
-        grid-template-rows: auto auto auto;
+        grid-template-rows: auto auto auto auto;
 
         column-gap: 14px;
         row-gap: 3px;
@@ -1535,4 +1535,53 @@ blockquote {
 .track-play-button,
 .floating-music-player {
     display: none !important;
+}
+
+/* VISIBLE PLAY BUTTON */
+.catalog-section .catalog .track-card .track-play-button {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    width: 100%;
+    min-height: 44px;
+    margin-top: 10px;
+    padding: 9px 14px;
+    border: 1px solid #0e858455;
+    border-radius: 12px;
+    background: #0e858410;
+    color: #176d6b;
+    font: inherit;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.catalog-section .catalog .track-card .track-play-button.is-playing {
+    background: #0e8584;
+    border-color: #0e8584;
+    color: white;
+}
+
+.catalog-section .catalog .track-card audio {
+    display: block !important;
+}
+
+@media (max-width: 560px) {
+    .catalog-section .catalog .track-card .track-play-button {
+        grid-column: 2;
+        grid-row: 3;
+        width: 100%;
+        min-height: 34px;
+        margin-top: 3px;
+        padding: 5px 8px;
+        font-size: 12px;
+    }
+
+    .catalog-section .catalog .track-card audio {
+        grid-column: 2;
+        grid-row: 4;
+        width: 100%;
+        height: 34px;
+        margin-top: 3px;
+    }
 }

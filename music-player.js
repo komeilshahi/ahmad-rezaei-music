@@ -26,6 +26,13 @@ document.addEventListener("DOMContentLoaded", async () => {
                      alt="${escapeHTML(song.title)}" loading="lazy">
                 <h3>${escapeHTML(song.title)}</h3>
                 <p>${escapeHTML(song.artist || data.artist || "احمد رضایی")}</p>
+
+                <button class="track-play-button" type="button"
+                        aria-label="پخش آهنگ ${escapeHTML(song.title)}">
+                    <span aria-hidden="true">▶</span>
+                    <span class="track-play-label">پخش آهنگ</span>
+                </button>
+
                 <audio controls preload="none"
                        src="${escapeHTML(song.audioUrl || "")}"
                        aria-label="پخش آهنگ ${escapeHTML(song.title)}">
@@ -35,15 +42,51 @@ document.addEventListener("DOMContentLoaded", async () => {
         `).join("");
 
         const audios = Array.from(catalog.querySelectorAll("audio"));
+        const buttons = Array.from(catalog.querySelectorAll(".track-play-button"));
 
         audios.forEach((audio, index) => {
+            const button = buttons[index];
+            const label = button.querySelector(".track-play-label");
+            const song = data.songs[index];
+
+            button.addEventListener("click", async () => {
+                if (!audio.paused && !audio.ended) {
+                    audio.pause();
+                    return;
+                }
+
+                label.textContent = "در حال پخش...";
+
+                try {
+                    await audio.play();
+                } catch (error) {
+                    label.textContent = "پخش نشد؛ دوباره تلاش کنید";
+                    console.error("Play failed:", song.audioUrl, error);
+                }
+            });
+
             audio.addEventListener("play", () => {
+                label.textContent = "توقف پخش";
+                button.classList.add("is-playing");
+                button.setAttribute("aria-label", "توقف پخش آهنگ " + song.title);
+
                 audios.forEach((other, otherIndex) => {
                     if (otherIndex !== index) other.pause();
                 });
             });
 
+            audio.addEventListener("pause", () => {
+                if (audio.ended) return;
+                label.textContent = "پخش آهنگ";
+                button.classList.remove("is-playing");
+                button.setAttribute("aria-label", "پخش آهنگ " + song.title);
+            });
+
             audio.addEventListener("ended", () => {
+                label.textContent = "پخش آهنگ";
+                button.classList.remove("is-playing");
+                button.setAttribute("aria-label", "پخش آهنگ " + song.title);
+
                 const next = audios[index + 1];
                 if (next) {
                     next.play().catch(error =>
@@ -53,8 +96,9 @@ document.addEventListener("DOMContentLoaded", async () => {
             });
 
             audio.addEventListener("error", () => {
-                console.error("خطا در دریافت فایل صوتی:", data.songs[index]?.audioUrl,
-                    audio.error);
+                label.textContent = "پخش نشد؛ تلاش دوباره";
+                button.classList.remove("is-playing");
+                console.error("خطا در دریافت فایل صوتی:", song.audioUrl, audio.error);
             });
         });
 

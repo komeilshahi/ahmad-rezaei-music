@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Audio delivery diagnostic</title></head>
+<body><h1>Audio delivery diagnostic</h1><pre id="result">RUNNING</pre>
+<audio id="sample" controls preload="metadata"></audio>
+<script>
+(async function () {
+  const url = "./assets/audio/khaleej-fars.mp3";
+  const out = [];
+  const write = s => { out.push(s); document.getElementById("result").textContent = out.join("\n"); };
+  try {
+    const r = await fetch(url, { method: "HEAD", cache: "no-store" });
+    write("HEAD status=" + r.status + " content-type=" + r.headers.get("content-type") +
+      " length=" + r.headers.get("content-length") + " accept-ranges=" + r.headers.get("accept-ranges"));
+  } catch (e) { write("HEAD error=" + e.name + ": " + e.message); }
+  try {
+    const r = await fetch(url, { headers: { "Range": "bytes=0-31" }, cache: "no-store" });
+    const b = new Uint8Array(await r.arrayBuffer());
+    const magic = Array.from(b.slice(0, 16)).map(x => x.toString(16).padStart(2, "0")).join(" ");
+    write("RANGE status=" + r.status + " content-type=" + r.headers.get("content-type") +
+      " content-range=" + r.headers.get("content-range") + " bytes=" + b.length + " magic=" + magic);
+  } catch (e) { write("RANGE error=" + e.name + ": " + e.message); }
+  const audio = document.getElementById("sample");
+  audio.src = url;
+  audio.addEventListener("loadedmetadata", () => write("AUDIO metadata loaded; duration=" + audio.duration), { once: true });
+  audio.addEventListener("canplay", () => write("AUDIO canplay; readyState=" + audio.readyState), { once: true });
+  audio.addEventListener("error", () => write("AUDIO error; code=" + (audio.error && audio.error.code) +
+    " message=" + (audio.error && audio.error.message)), { once: true });
+  audio.load();
+  setTimeout(() => write("AUDIO timeout; readyState=" + audio.readyState + " networkState=" + audio.networkState), 12000);
+})();
+</script></body></html>

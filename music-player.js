@@ -1,109 +1,153 @@
-document.addEventListener("DOMContentLoaded", async () => {
-    const catalog = document.querySelector("#music-catalog");
-    if (!catalog) return;
+(() => {
+    "use strict";
 
-    const songsUrl = new URL("./data/songs.json", document.baseURI);
-    songsUrl.searchParams.set("v", Date.now().toString());
+    const escapeHTML = value => String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    })[char]);
 
-    const escapeHTML = value => String(value ?? "").replace(/[&<>"']/g, c => ({
-        "&": "&amp;", "<": "&lt;", ">": "&gt;",
-        '"': "&quot;", "'": "&#39;"
-    })[c]);
+    async function initAhmadMusicPlayer() {
+        const catalog = document.querySelector("#music-catalog");
+        if (!catalog || catalog.dataset.playerInitialized === "true") return;
+        catalog.dataset.playerInitialized = "true";
 
-    try {
-        const response = await fetch(songsUrl, { cache: "no-store" });
-        if (!response.ok) throw new Error("HTTP " + response.status);
+        const songsUrl = new URL("./data/songs.json", document.baseURI);
+        songsUrl.searchParams.set("v", String(Date.now()));
 
-        const data = await response.json();
-        if (!Array.isArray(data.songs) || !data.songs.length) {
-            catalog.textContent = "آرشیو موسیقی خالی است.";
-            return;
-        }
+        try {
+            const response = await fetch(songsUrl.href, { cache: "no-store" });
+            if (!response.ok) throw new Error("songs.json HTTP " + response.status);
 
-        catalog.innerHTML = data.songs.map((song, index) => `
-            <article class="track-card" data-track-index="${index}">
-                <img src="${escapeHTML(song.cover || "./assets/images/covers/default.jpg")}"
-                     alt="${escapeHTML(song.title)}" loading="lazy">
-                <h3>${escapeHTML(song.title)}</h3>
-                <p>${escapeHTML(song.artist || data.artist || "احمد رضایی")}</p>
+            const data = await response.json();
+            if (!Array.isArray(data.songs) || data.songs.length === 0) {
+                catalog.textContent = "آرشیو موسیقی خالی است.";
+                return;
+            }
 
-                <button class="track-play-button" type="button"
-                        aria-label="پخش آهنگ ${escapeHTML(song.title)}">
-                    <span aria-hidden="true">▶</span>
-                    <span class="track-play-label">پخش آهنگ</span>
-                </button>
+            catalog.innerHTML = data.songs.map((song, index) => {
+                const audioUrl = new URL(song.audioUrl || "", document.baseURI).href;
+                const coverUrl = new URL(song.cover || "./assets/images/covers/default.jpg", document.baseURI).href;
 
-                <audio controls preload="none"
-                       src="${escapeHTML(song.audioUrl || "")}"
-                       aria-label="پخش آهنگ ${escapeHTML(song.title)}">
-                    مرورگر شما از پخش صوت پشتیبانی نمی‌کند.
-                </audio>
-            </article>
-        `).join("");
+                return `
+                    <article class="track-card" data-track-index="${index}">
+                        <img src="${escapeHTML(coverUrl)}"
+                             alt="${escapeHTML(song.title)}" loading="lazy">
+                        <h3>${escapeHTML(song.title)}</h3>
+                        <p>${escapeHTML(song.artist || data.artist || "احمد رضایی")}</p>
+                        <button class="track-play-button" type="button"
+                                aria-label="پخش آهنگ ${escapeHTML(song.title)}">
+                            <span aria-hidden="true">▶</span>
+                            <span class="track-play-label">پخش آهنگ</span>
+                        </button>
+                        <audio controls preload="metadata"
+                               src="${escapeHTML(audioUrl)}"
+                               aria-label="پخش آهنگ ${escapeHTML(song.title)}"></audio>
+                    </article>
+                `;
+            }).join("");
 
-        const audios = Array.from(catalog.querySelectorAll("audio"));
-        const buttons = Array.from(catalog.querySelectorAll(".track-play-button"));
+            const cards = Array.from(catalog.querySelectorAll(".track-card"));
+            const audios = cards.map(card => card.querySelector("audio"));
 
-        audios.forEach((audio, index) => {
-            const button = buttons[index];
-            const label = button.querySelector(".track-play-label");
-            const song = data.songs[index];
+            function updateButton(index, playing, message) {
+                const button = cards[index]?.querySelector(".track-play-button");
+                const label = button?.querySelector(".track-play-label");
+                if (!button || !label) return;
+                label.textContent = message || (playing ? "توقف پخش" : "پخش آهنگ");
+                button.classList.toggle("is-playing", playing);
+                button.setAttribute("aria-label",
+                    (playing ? "توقف پخش آهنگ " : "پخش آهنگ ") + (data.songs[index]?.title || ""));
+            }
 
-            button.addEventListener("click", async () => {
+            catalog.addEventListener("click", async event => {
+                const button = event.target instanceof Element
+                    ? event.target.closest(".track-play-button")
+                    : null;
+                if (!button || !catalog.contains(button)) return;
+
+                event.preventDefault();
+                const card = button.closest(".track-card");
+                const index = Number(card?.dataset.trackIndex);
+                const audio = audios[index];
+                if (!audio || !Number.isInteger(index)) {
+                    const label = button.querySelector(".track-play-label");
+                    if (label) label.textContent = "فایل پخش پیدا نشد";
+                    return;
+                }
+
                 if (!audio.paused && !audio.ended) {
                     audio.pause();
                     return;
                 }
 
-                label.textContent = "در حال پخش...";
+                audios.forEach((other, otherIndex) => {
+                    if (other !== audio && !other.paused) {
+                        other.pause();
+                        updateButton(otherIndex, false);
+                    }
+                });
+
+                if (audio.ended) audio.currentTime = 0;
+                updateButton(index, false, "در حال بارگذاری صدا...");
 
                 try {
+                    if (!audio.src) {
+                        audio.src = new URL(data.songs[index].audioUrl, document.baseURI).href;
+                        audio.load();
+                    }
                     await audio.play();
                 } catch (error) {
-                    label.textContent = "پخش نشد؛ دوباره تلاش کنید";
-                    console.error("Play failed:", song.audioUrl, error);
+                    updateButton(index, false, "پخش ناموفق؛ کنترل صوتی را امتحان کنید");
+                    console.error("AHMAD MUSIC PLAY ERROR:", {
+                        title: data.songs[index]?.title,
+                        source: audio.currentSrc || audio.src,
+                        error
+                    });
                 }
             });
 
-            audio.addEventListener("play", () => {
-                label.textContent = "توقف پخش";
-                button.classList.add("is-playing");
-                button.setAttribute("aria-label", "توقف پخش آهنگ " + song.title);
+            audios.forEach((audio, index) => {
+                audio.addEventListener("play", () => {
+                    updateButton(index, true);
+                    audios.forEach((other, otherIndex) => {
+                        if (other !== audio && !other.paused) {
+                            other.pause();
+                            updateButton(otherIndex, false);
+                        }
+                    });
+                });
 
-                audios.forEach((other, otherIndex) => {
-                    if (otherIndex !== index) other.pause();
+                audio.addEventListener("pause", () => {
+                    if (!audio.ended) updateButton(index, false);
+                });
+
+                audio.addEventListener("ended", () => {
+                    updateButton(index, false);
+                    const next = audios[index + 1];
+                    if (next) {
+                        next.play().catch(error =>
+                            console.warn("پخش خودکار آهنگ بعدی انجام نشد:", error)
+                        );
+                    }
+                });
+
+                audio.addEventListener("error", () => {
+                    updateButton(index, false, "خطا در فایل صوتی");
+                    console.error("AHMAD AUDIO FILE ERROR:", {
+                        title: data.songs[index]?.title,
+                        source: audio.currentSrc || audio.src,
+                        mediaError: audio.error
+                    });
                 });
             });
-
-            audio.addEventListener("pause", () => {
-                if (audio.ended) return;
-                label.textContent = "پخش آهنگ";
-                button.classList.remove("is-playing");
-                button.setAttribute("aria-label", "پخش آهنگ " + song.title);
-            });
-
-            audio.addEventListener("ended", () => {
-                label.textContent = "پخش آهنگ";
-                button.classList.remove("is-playing");
-                button.setAttribute("aria-label", "پخش آهنگ " + song.title);
-
-                const next = audios[index + 1];
-                if (next) {
-                    next.play().catch(error =>
-                        console.warn("پخش خودکار آهنگ بعدی انجام نشد:", error)
-                    );
-                }
-            });
-
-            audio.addEventListener("error", () => {
-                label.textContent = "پخش نشد؛ تلاش دوباره";
-                button.classList.remove("is-playing");
-                console.error("خطا در دریافت فایل صوتی:", song.audioUrl, audio.error);
-            });
-        });
-
-    } catch (error) {
-        console.error("Music archive error:", error);
-        catalog.textContent = "بارگذاری آرشیو موسیقی با خطا مواجه شد.";
+        } catch (error) {
+            console.error("AHMAD MUSIC ARCHIVE INIT ERROR:", error);
+            catalog.textContent = "بارگذاری آرشیو موسیقی با خطا مواجه شد.";
+        }
     }
-});
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initAhmadMusicPlayer, { once: true });
+    } else {
+        initAhmadMusicPlayer();
+    }
+})();

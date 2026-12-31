@@ -332,7 +332,7 @@
     <header class="header">
       <a class="identity" href="https://ahmadrezaeimusic.com/" aria-label="وب‌سایت رسمی احمد رضایی">
         <span class="monogram" aria-hidden="true">AR</span>
-        <span><strong>احمد رضایی</strong><small>وب‌سایت رسمی هنرمند</small></span>
+        <span><strong>احمد رضایی</strong><small>وب سایت رسمی احمد رضایی</small></span>
       </a>
       <a class="back-link" href="https://ahmadrezaeimusic.com/works.html">بازگشت به آرشیو آهنگ‌ها</a>
     </header>
@@ -429,6 +429,8 @@
       let songs = [];
       let current = 0;
       let seeking = false;
+      let currentSong = null;
+      let audioFallbackTried = false;
 
       const siteRoot = new URL("../", document.baseURI);
       const asset = (path) => {
@@ -490,6 +492,8 @@
       const setTrack = () => {
         const song = songs[current];
         if (!song) return;
+        currentSong = song;
+        audioFallbackTried = false;
         $("trackTitle").textContent = song.title || "بدون عنوان";
         $("trackArtist").textContent = song.artist || "احمد رضایی";
         $("currentCover").src = asset(song.cover);
@@ -509,18 +513,35 @@
           await audio.play();
           $("message").textContent = "رادیو در حال پخش است؛ قطعهٔ بعدی خودکار اجرا می‌شود.";
         } catch (error) {
-          setPlayIcon(false);
-          const mediaCode = audio.error && audio.error.code;
           const reason = error && error.name;
-          const detail = reason === "NotAllowedError"
-            ? "مرورگر اجازهٔ پخش را نداده است؛ دوباره دکمهٔ پخش را بزنید."
-            : reason === "NotSupportedError" || mediaCode === 4
+          const mediaCode = audio.error && audio.error.code;
+          if (currentSong && !audioFallbackTried && reason !== "NotAllowedError") {
+            audioFallbackTried = true;
+            const cleanPath = String(currentSong.audioUrl || "").replace(/^\\.?\\//, "").replace(/^\\/+/, "");
+            const fallbackUrl = "https://raw.githubusercontent.com/komeilshahi/ahmad-rezaei-music/main/" + cleanPath;
+            try {
+              $("message").textContent = "منبع اصلی پاسخ نداد؛ در حال تلاش از مسیر پشتیبان…";
+              audio.src = fallbackUrl;
+              audio.load();
+              await audio.play();
+              $("message").textContent = "رادیو در حال پخش است؛ قطعهٔ بعدی خودکار اجرا می‌شود.";
+              return;
+            } catch (fallbackError) {
+              error = fallbackError;
+            }
+          }
+          setPlayIcon(false);
+          const finalCode = audio.error && audio.error.code;
+          const finalReason = error && error.name;
+          const detail = finalReason === "NotAllowedError"
+            ? "مرورگر اجازهٔ پخش نداده است؛ یک‌بار دیگر دکمهٔ پخش را لمس کنید."
+            : finalReason === "NotSupportedError" || finalCode === 4 || mediaCode === 4
               ? "فایل صوتی پیدا نشد یا قالب آن پشتیبانی نمی‌شود."
-              : mediaCode === 2
-                ? "دریافت فایل صوتی از سرور ناموفق بود."
-                : "خطای پخش: " + (reason || "نامشخص");
+              : finalCode === 2 || mediaCode === 2
+                ? "دریافت فایل صوتی از هر دو مسیر ناموفق بود؛ اتصال اینترنت یا دسترسی به فایل را بررسی کنید."
+                : "خطای پخش: " + (finalReason || "نامشخص");
           $("message").textContent = detail;
-          console.error("Radio playback failed:", error, audio.currentSrc);
+          console.error("Radio playback failed:", error, audio.currentSrc, audio.error);
         }
       };
       const choose = async (index, shouldPlay) => {

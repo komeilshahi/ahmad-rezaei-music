@@ -509,40 +509,58 @@
         renderPlaylist();
       };
       const playCurrent = async () => {
+        const cleanPath = currentSong
+          ? new URL(currentSong.audioUrl, siteRoot).pathname.slice(1)
+          : "";
+        const fallbackUrls = cleanPath ? [
+          "https://cdn.jsdelivr.net/gh/komeilshahi/ahmad-rezaei-music@main/" + cleanPath,
+          "https://raw.githubusercontent.com/komeilshahi/ahmad-rezaei-music/main/" + cleanPath
+        ] : [];
+
+        let lastError = null;
+        audioFallbackTried = false;
+
         try {
           await audio.play();
           $("message").textContent = "رادیو در حال پخش است؛ قطعهٔ بعدی خودکار اجرا می‌شود.";
+          return;
         } catch (error) {
-          const reason = error && error.name;
-          const mediaCode = audio.error && audio.error.code;
-          if (currentSong && !audioFallbackTried && reason !== "NotAllowedError") {
+          lastError = error;
+        }
+
+        if (lastError && lastError.name !== "NotAllowedError") {
+          for (const fallbackUrl of fallbackUrls) {
             audioFallbackTried = true;
-            const cleanPath = String(currentSong.audioUrl || "").replaceAll("./", "").replaceAll("../", "");
-            const fallbackUrl = "https://raw.githubusercontent.com/komeilshahi/ahmad-rezaei-music/main/" + cleanPath;
+            $("message").textContent = "در حال اتصال به مسیر پشتیبان پخش…";
+            audio.pause();
+            audio.removeAttribute("src");
+            audio.load();
+            audio.src = fallbackUrl;
+            audio.load();
             try {
-              $("message").textContent = "منبع اصلی پاسخ نداد؛ در حال تلاش از مسیر پشتیبان…";
-              audio.src = fallbackUrl;
-              audio.load();
               await audio.play();
               $("message").textContent = "رادیو در حال پخش است؛ قطعهٔ بعدی خودکار اجرا می‌شود.";
               return;
             } catch (fallbackError) {
-              error = fallbackError;
+              lastError = fallbackError;
             }
           }
-          setPlayIcon(false);
-          const finalCode = audio.error && audio.error.code;
-          const finalReason = error && error.name;
-          const detail = finalReason === "NotAllowedError"
-            ? "مرورگر اجازهٔ پخش نداده است؛ یک‌بار دیگر دکمهٔ پخش را لمس کنید."
-            : finalReason === "NotSupportedError" || finalCode === 4 || mediaCode === 4
-              ? "فایل صوتی پیدا نشد یا قالب آن پشتیبانی نمی‌شود."
-              : finalCode === 2 || mediaCode === 2
-                ? "دریافت فایل صوتی از هر دو مسیر ناموفق بود؛ اتصال اینترنت یا دسترسی به فایل را بررسی کنید."
-                : "خطای پخش: " + (finalReason || "نامشخص");
-          $("message").textContent = detail;
-          console.error("Radio playback failed:", error, audio.currentSrc, audio.error);
         }
+
+        setPlayIcon(false);
+        const finalCode = audio.error ? audio.error.code : 0;
+        const finalReason = lastError && lastError.name;
+        const detail = finalReason === "NotAllowedError"
+          ? "مرورگر اجازهٔ پخش نداده است؛ دکمهٔ پخش را دوباره لمس کنید."
+          : finalCode === 2
+            ? "اتصال به فایل صوتی ناموفق بود؛ سرور یا شبکه فایل را تحویل نداد."
+            : finalCode === 3
+              ? "فایل دریافت شد اما مرورگر نتوانست صدای آن را رمزگشایی کند."
+              : finalCode === 4 || finalReason === "NotSupportedError"
+                ? "سرور فایل صوتی قابل پخش تحویل نداد؛ مسیر یا نوع محتوای MP3 را بررسی می‌کنیم."
+                : "خطای پخش: " + (finalReason || "نامشخص");
+        $("message").textContent = detail;
+        console.error("Radio playback failed:", lastError, audio.currentSrc, audio.error);
       };
       const choose = async (index, shouldPlay) => {
         if (!songs.length) return;

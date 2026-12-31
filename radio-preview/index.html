@@ -517,7 +517,7 @@
           const mediaCode = audio.error && audio.error.code;
           if (currentSong && !audioFallbackTried && reason !== "NotAllowedError") {
             audioFallbackTried = true;
-            const cleanPath = String(currentSong.audioUrl || "").replace(/^\\.?\\//, "").replace(/^\\/+/, "");
+            const cleanPath = String(currentSong.audioUrl || "").replaceAll("./", "").replaceAll("../", "");
             const fallbackUrl = "https://raw.githubusercontent.com/komeilshahi/ahmad-rezaei-music/main/" + cleanPath;
             try {
               $("message").textContent = "منبع اصلی پاسخ نداد؛ در حال تلاش از مسیر پشتیبان…";

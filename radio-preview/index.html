@@ -430,9 +430,11 @@
       let current = 0;
       let seeking = false;
 
+      const siteRoot = new URL("../", document.baseURI);
       const asset = (path) => {
         if (!path) return "";
-        return "/" + String(path).replace(/^\.?\//, "").replace(/^\/+/, "");
+        const cleanPath = String(path).replace(/^\.?\//, "").replace(/^\/+/, "");
+        return new URL(cleanPath, siteRoot).href;
       };
       const time = (value) => {
         if (!Number.isFinite(value) || value < 0) return "0:00";
@@ -495,6 +497,7 @@
         $("currentCover").onerror = () => { $("currentCover").style.opacity = ".18"; };
         $("currentCover").onload = () => { $("currentCover").style.opacity = "1"; };
         audio.src = asset(song.audioUrl);
+        audio.load();
         $("currentTime").textContent = "0:00";
         $("totalTime").textContent = "--:--";
         seek.value = "0";
@@ -507,7 +510,17 @@
           $("message").textContent = "رادیو در حال پخش است؛ قطعهٔ بعدی خودکار اجرا می‌شود.";
         } catch (error) {
           setPlayIcon(false);
-          $("message").textContent = "پخش آغاز نشد؛ دوباره دکمهٔ پخش را لمس کنید.";
+          const mediaCode = audio.error && audio.error.code;
+          const reason = error && error.name;
+          const detail = reason === "NotAllowedError"
+            ? "مرورگر اجازهٔ پخش را نداده است؛ دوباره دکمهٔ پخش را بزنید."
+            : reason === "NotSupportedError" || mediaCode === 4
+              ? "فایل صوتی پیدا نشد یا قالب آن پشتیبانی نمی‌شود."
+              : mediaCode === 2
+                ? "دریافت فایل صوتی از سرور ناموفق بود."
+                : "خطای پخش: " + (reason || "نامشخص");
+          $("message").textContent = detail;
+          console.error("Radio playback failed:", error, audio.currentSrc);
         }
       };
       const choose = async (index, shouldPlay) => {

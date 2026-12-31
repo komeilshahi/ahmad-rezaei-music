@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09252b">
+  <meta name="description" content="رادیوی رسمی احمد رضایی؛ پخش پیوسته و پشت‌سرهم آثار موسیقی احمد رضایی.">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://ahmadrezaeimusic.com/radio/">
+  <title>رادیوی احمد رضایی | پخش پیوسته آثار</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #071b20;
+      --bg-soft: #0b2930;
+      --panel: rgba(15, 47, 54, .82);
+      --panel-2: rgba(255,255,255,.055);
+      --line: rgba(218,239,231,.12);
+      --text: #f5f4ed;
+      --muted: #a7bbb5;
+      --accent: #61d5c1;
+      --accent-2: #d3b17a;
+      --shadow: 0 24px 70px rgba(0,0,0,.28);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      font-family: Tahoma, Arial, sans-serif;
+      line-height: 1.8;
+      background:
+        radial-gradient(ellipse at 18% 8%, rgba(32,133,126,.25), transparent 34rem),
+        radial-gradient(ellipse at 92% 38%, rgba(211,177,122,.12), transparent 30rem),
+        linear-gradient(145deg, #06171c, #0b2930 55%, #071b20);
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; }
+    button { color: inherit; }
+    .radio-page { width: min(1180px, calc(100% - 34px)); margin: 0 auto; padding: 22px 0 42px; }
+    .radio-header {
+      display: flex; align-items: center; justify-content: space-between; gap: 18px;
+      padding: 8px 2px 26px; border-bottom: 1px solid var(--line);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 900; }
+    .brand-mark {
+      display: grid; place-items: center; width: 44px; height: 44px; border-radius: 15px;
+      background: linear-gradient(145deg, var(--accent), #168b83); color: #062127;
+      font-size: 20px; box-shadow: 0 8px 24px rgba(36,190,170,.2);
+    }
+    .brand small { display: block; color: var(--muted); font-size: 10px; font-weight: 500; letter-spacing: .5px; }
+    .header-link {
+      padding: 9px 16px; border: 1px solid var(--line); border-radius: 999px;
+      color: var(--muted); font-size: 12px; transition: .25s ease;
+    }
+    .header-link:hover { color: var(--text); border-color: var(--accent); transform: translateY(-2px); }
+    .intro { padding: 34px 0 22px; text-align: center; }
+    .eyebrow { color: var(--accent); font-size: 11px; font-weight: 800; letter-spacing: 2px; }
+    h1 { margin: 7px 0 2px; font-size: clamp(26px, 5vw, 42px); line-height: 1.5; }
+    .intro p { margin: 0; color: var(--muted); font-size: 13px; }
+    .radio-layout { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(330px, .95fr); gap: 20px; align-items: stretch; }
+    .player-panel, .playlist-panel {
+      position: relative; overflow: hidden; border: 1px solid var(--line); border-radius: 28px;
+      background: linear-gradient(155deg, rgba(20,62,69,.9), rgba(8,31,37,.94));
+      box-shadow: var(--shadow);
+    }
+    .player-panel { min-height: 590px; padding: 25px; display: flex; flex-direction: column; }
+    .player-panel::before {
+      content: ""; position: absolute; width: 350px; height: 350px; border-radius: 50%;
+      left: -150px; top: -190px; background: rgba(97,213,193,.1); filter: blur(7px); pointer-events: none;
+    }
+    .panel-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; position: relative; z-index: 1; }
+    .panel-label { color: var(--muted); font-size: 12px; }
+    .on-air {
+      display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px;
+      border: 1px solid rgba(97,213,193,.25); border-radius: 99px;
+      background: rgba(97,213,193,.08); color: var(--accent); font-size: 10px; font-weight: 900; letter-spacing: 1px;
+    }
+    .on-air i { width: 7px; height: 7px; display: inline-block; border-radius: 50%; background: currentColor; }
+    .on-air.is-playing i { animation: pulse 1.2s infinite; }
+    .art-stage { display: grid; place-items: center; flex: 1; min-height: 300px; padding: 24px 0 12px; position: relative; }
+    .orbit { position: absolute; width: min(66vw, 330px); aspect-ratio: 1; border-radius: 50%; border: 1px solid rgba(97,213,193,.14); }
+    .orbit::before, .orbit::after { content: ""; position: absolute; inset: 14px; border: 1px dashed rgba(211,177,122,.17); border-radius: 50%; }
+    .orbit::after { inset: -12px; border-style: solid; border-color: rgba(255,255,255,.04); }
+    .record {
+      position: relative; display: grid; place-items: center;
+      width: min(58vw, 278px); aspect-ratio: 1; border-radius: 50%;
+      background: repeating-radial-gradient(circle, #101719 0 2px, #1d2929 3px 4px, #0c1518 5px 7px);
+      box-shadow: 0 22px 50px rgba(0,0,0,.44), inset 0 0 0 1px rgba(255,255,255,.07);
+      transition: transform .5s ease;
+    }
+    .record::before { content: ""; position: absolute; inset: 8px; border: 1px solid rgba(255,255,255,.07); border-radius: 50%; }
+    .record.is-playing { animation: spin 11s linear infinite; }
+    .record img {
+      width: 56%; height: 56%; border-radius: 50%; object-fit: cover; z-index: 1;
+      border: 5px solid #14282b; box-shadow: 0 0 0 1px rgba(255,255,255,.23), 0 4px 20px #0008;
+      background: #25464a;
+    }
+    .record-center {
+      position: absolute; z-index: 2; width: 17px; height: 17px; border-radius: 50%;
+      background: #d9c18e; border: 4px solid #182528; box-shadow: 0 0 0 1px #fff5;
+    }
+    .track-meta { text-align: center; position: relative; z-index: 1; }
+    .track-meta small { color: var(--accent-2); font-size: 10px; font-weight: 800; letter-spacing: 1.5px; }
+    .track-meta h2 { margin: 4px 0 0; font-size: clamp(20px, 3vw, 27px); }
+    .track-meta p { color: var(--muted); font-size: 12px; margin: 0; }
+    .visualizer { display: flex; align-items: center; justify-content: center; gap: 4px; height: 25px; margin: 13px 0 7px; }
+    .visualizer span { width: 3px; height: 6px; border-radius: 4px; background: var(--accent); opacity: .7; }
+    .visualizer.active span { animation: equalize .85s ease-in-out infinite alternate; }
+    .visualizer span:nth-child(3n) { animation-delay: -.3s; }
+    .visualizer span:nth-child(4n) { animation-delay: -.6s; }
+    .timeline { margin-top: 7px; }
+    .time-row { display: flex; justify-content: space-between; direction: ltr; color: var(--muted); font-size: 10px; font-variant-numeric: tabular-nums; }
+    input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+    #seek { display: block; height: 4px; margin: 5px 0 0; }
+    .controls { display: flex; justify-content: center; align-items: center; gap: 24px; margin: 18px 0 14px; }
+    .control-btn {
+      display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%;
+      border: 1px solid var(--line); background: rgba(255,255,255,.045); color: var(--text);
+      font-size: 17px; cursor: pointer; transition: .2s ease;
+    }
+    .control-btn:hover:not(:disabled) { transform: translateY(-2px); border-color: var(--accent); color: var(--accent); }
+    .control-btn:disabled { opacity: .35; cursor: not-allowed; }
+    .play-btn {
+      width: 62px; height: 62px; border: 0; background: linear-gradient(145deg, #72e0cb, #22a99c);
+      color: #06252b; font-size: 24px; box-shadow: 0 8px 24px rgba(42,196,174,.22);
+    }
+    .play-btn:hover:not(:disabled) { color: #06252b; filter: brightness(1.08); }
+    .volume-row { display: flex; align-items: center; justify-content: center; gap: 12px; color: var(--muted); font-size: 11px; }
+    #volume { width: 110px; }
+    .player-note { min-height: 20px; margin: 12px 0 0; text-align: center; color: var(--muted); font-size: 10px; }
+    .playlist-panel { display: flex; flex-direction: column; min-height: 590px; padding: 23px 20px 14px; }
+    .playlist-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; padding: 2px 3px 17px; }
+    .playlist-head h2 { margin: 0; font-size: 19px; }
+    .playlist-head p { margin: 2px 0 0; color: var(--muted); font-size: 10px; }
+    .track-count { white-space: nowrap; padding: 5px 10px; border-radius: 99px; background: var(--panel-2); color: var(--accent-2); font-size: 10px; }
+    .track-list { overflow: auto; max-height: 520px; padding-left: 3px; scrollbar-width: thin; scrollbar-color: #42736f transparent; }
+    .track-row {
+      width: 100%; display: grid; grid-template-columns: 28px 46px minmax(0,1fr) 24px;
+      align-items: center; gap: 11px; padding: 10px 8px; border: 1px solid transparent;
+      border-bottom-color: rgba(255,255,255,.07); border-radius: 13px; background: transparent;
+      text-align: right; cursor: pointer; transition: .2s ease;
+    }
+    .track-row:hover { background: rgba(255,255,255,.045); }
+    .track-row.current { border-color: rgba(97,213,193,.2); background: rgba(97,213,193,.09); }
+    .track-number { color: #78918b; font-size: 10px; text-align: center; font-variant-numeric: tabular-nums; }
+    .track-row img { width: 46px; height: 46px; border-radius: 10px; object-fit: cover; background: #29484b; }
+    .row-copy { min-width: 0; display: flex; flex-direction: column; }
+    .row-copy b { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 12px; }
+    .row-copy small { color: var(--muted); font-size: 9px; }
+    .row-state { color: var(--accent); font-size: 13px; text-align: center; }
+    .empty-state { padding: 30px 12px; color: var(--muted); text-align: center; font-size: 12px; }
+    .radio-footer { padding: 22px 5px 0; text-align: center; color: var(--muted); font-size: 10px; }
+    .radio-footer a { color: var(--accent); }
+    audio { display: none; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes pulse { 50% { opacity: .25; transform: scale(.75); } }
+    @keyframes equalize { from { height: 5px; opacity: .45; } to { height: 22px; opacity: 1; } }
+    @media (max-width: 820px) {
+      .radio-layout { grid-template-columns: 1fr; }
+      .player-panel { min-height: 560px; }
+      .playlist-panel { min-height: 400px; }
+      .track-list { max-height: 430px; }
+    }
+    @media (max-width: 520px) {
+      .radio-page { width: min(100% - 22px, 500px); padding-top: 12px; }
+      .radio-header { padding-bottom: 16px; }
+      .brand-mark { width: 39px; height: 39px; }
+      .header-link { padding: 7px 11px; font-size: 10px; }
+      .intro { padding: 25px 0 18px; }
+      .intro p { font-size: 11px; }
+      .player-panel { min-height: 525px; padding: 17px 15px; border-radius: 22px; }
+      .art-stage { min-height: 260px; }
+      .record { width: min(62vw, 245px); }
+      .orbit { width: min(72vw, 285px); }
+      .playlist-panel { padding: 18px 12px 10px; border-radius: 22px; }
+      .track-row { grid-template-columns: 24px 42px minmax(0,1fr) 20px; gap: 8px; padding: 9px 5px; }
+      .track-row img { width: 42px; height: 42px; }
+      .controls { gap: 19px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      .record.is-playing { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="radio-page">
+    <header class="radio-header">
+      <a class="brand" href="https://ahmadrezaeimusic.com/works.html">
+        <span class="brand-mark" aria-hidden="true">♫</span>
+        <span>احمد رضایی<small>وب‌سایت رسمی · رادیو</small></span>
+      </a>
+      <a class="header-link" href="https://ahmadrezaeimusic.com/works.html">بازگشت به آرشیو آهنگ‌ها ←</a>
+    </header>
+
+    <section class="intro">
+      <div class="eyebrow">AHMAD REZAEI RADIO</div>
+      <h1>رادیوی احمد رضایی</h1>
+      <p>همراه با موسیقی احمد رضایی؛ آهنگ‌ها یکی پس از دیگری، بدون توقف بین قطعه‌ها</p>
+    </section>
+
+    <main class="radio-layout">
+      <section class="player-panel" aria-label="پخش‌کننده رادیوی احمد رضایی">
+        <div class="panel-top">
+          <span class="panel-label">رادیوی اختصاصی احمد رضایی</span>
+          <span class="on-air" id="airBadge"><i></i><span id="airText">READY TO PLAY</span></span>
+        </div>
+
+        <div class="art-stage">
+          <div class="orbit" aria-hidden="true"></div>
+          <div class="record" id="record">
+            <img id="currentCover" alt="کاور آهنگ در حال پخش" src="/assets/images/covers/az-in-baad.jpg">
+            <span class="record-center" aria-hidden="true"></span>
+          </div>
+        </div>
+
+        <div class="track-meta">
+          <small>NOW PLAYING</small>
+          <h2 id="currentTitle">رادیوی احمد رضایی</h2>
+          <p id="currentArtist">آمادهٔ پخش آثار</p>
+          <div class="visualizer" id="visualizer" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+
+        <div class="timeline">
+          <div class="time-row"><span id="duration">00:00</span><span id="elapsed">00:00</span></div>
+          <input id="seek" type="range" min="0" max="1000" value="0" step="1" aria-label="موقعیت پخش آهنگ" disabled>
+        </div>
+
+        <div class="controls">
+          <button class="control-btn" id="nextBtn" type="button" aria-label="آهنگ بعدی" title="آهنگ بعدی" disabled>⏭</button>
+          <button class="control-btn play-btn" id="playBtn" type="button" aria-label="شروع پخش" disabled>▶</button>
+          <button class="control-btn" id="prevBtn" type="button" aria-label="آهنگ قبلی" title="آهنگ قبلی" disabled>⏮</button>
+        </div>
+
+        <div class="volume-row">
+          <span aria-hidden="true">◖</span>
+          <label for="volume">تنظیم صدا</label>
+          <input id="volume" type="range" min="0" max="1" value=".8" step=".01" aria-label="تنظیم بلندی صدا">
+        </div>
+        <p class="player-note" id="playerNote" role="status" aria-live="polite">در حال دریافت فهرست آهنگ‌ها…</p>
+      </section>
+
+      <section class="playlist-panel" aria-label="فهرست پخش">
+        <div class="playlist-head">
+          <div>
+            <h2>فهرست پخش رادیو</h2>
+            <p>آثار احمد رضایی به‌ترتیب؛ پس از آخرین آهنگ، پخش از ابتدا ادامه پیدا می‌کند.</p>
+          </div>
+          <span class="track-count" id="trackCount">۲۰ آهنگ</span>
+        </div>
+        <div class="track-list" id="trackList">
+          <div class="empty-state">در حال بارگذاری آهنگ‌ها…</div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="radio-footer">
+      <p>رادیوی رسمی احمد رضایی · پخش پیوسته آثار موسیقی</p>
+      <p><a href="https://ahmadrezaeimusic.com/">ahmadrezaeimusic.com</a></p>
+    </footer>
+    <audio id="radioAudio" preload="metadata"></audio>
+  </div>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const audio = document.getElementById("radioAudio");
+      const playBtn = document.getElementById("playBtn");
+      const nextBtn = document.getElementById("nextBtn");
+      const prevBtn = document.getElementById("prevBtn");
+      const seek = document.getElementById("seek");
+      const volume = document.getElementById("volume");
+      const list = document.getElementById("trackList");
+      const title = document.getElementById("currentTitle");
+      const artist = document.getElementById("currentArtist");
+      const cover = document.getElementById("currentCover");
+      const note = document.getElementById("playerNote");
+      const elapsed = document.getElementById("elapsed");
+      const duration = document.getElementById("duration");
+      const airBadge = document.getElementById("airBadge");
+      const airText = document.getElementById("airText");
+      const record = document.getElementById("record");
+      const visualizer = document.getElementById("visualizer");
+      const trackCount = document.getElementById("trackCount");
+
+      let songs = [];
+      let currentIndex = 0;
+      let seeking = false;
+
+      const rootAsset = (path) => {
+        if (!path) return "";
+        return "/" + String(path).replace(/^\.?\//, "").replace(/^\/+/, "");
+      };
+
+      const formatTime = (seconds) => {
+        if (!Number.isFinite(seconds) || seconds < 0) return "00:00";
+        const mins = Math.floor(seconds / 60);
+        const secs = Math.floor(seconds % 60);
+        return String(mins).padStart(2, "0") + ":" + String(secs).padStart(2, "0");
+      };
+
+      const setPlayingUI = (playing) => {
+        playBtn.textContent = playing ? "Ⅱ" : "▶";
+        playBtn.setAttribute("aria-label", playing ? "توقف موقت" : "شروع پخش");
+        airBadge.classList.toggle("is-playing", playing);
+        airText.textContent = playing ? "ON AIR" : "READY TO PLAY";
+        record.classList.toggle("is-playing", playing);
+        visualizer.classList.toggle("active", playing);
+      };
+
+      const renderList = () => {
+        list.replaceChildren();
+        songs.forEach((song, index) => {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "track-row" + (index === currentIndex ? " current" : "");
+          button.setAttribute("aria-label", "پخش " + song.title);
+
+          const number = document.createElement("span");
+          number.className = "track-number";
+          number.textContent = String(index + 1).padStart(2, "0");
+
+          const image = document.createElement("img");
+          image.src = rootAsset(song.cover);
+          image.alt = "";
+          image.loading = "lazy";
+          image.onerror = () => { image.style.visibility = "hidden"; };
+
+          const copy = document.createElement("span");
+          copy.className = "row-copy";
+          const name = document.createElement("b");
+          name.textContent = song.title || "بدون عنوان";
+          const byline = document.createElement("small");
+          byline.textContent = song.artist || "احمد رضایی";
+          copy.append(name, byline);
+
+          const state = document.createElement("span");
+          state.className = "row-state";
+          state.textContent = index === currentIndex && !audio.paused ? "♫" : "›";
+
+          button.append(number, image, copy, state);
+          button.addEventListener("click", () => selectTrack(index, !audio.paused));
+          list.append(button);
+        });
+      };
+
+      const updateCurrentTrack = () => {
+        const song = songs[currentIndex];
+        if (!song) return;
+        title.textContent = song.title || "بدون عنوان";
+        artist.textContent = song.artist || "احمد رضایی";
+        cover.src = rootAsset(song.cover);
+        cover.alt = "کاور آهنگ " + (song.title || "");
+        cover.onerror = () => { cover.style.opacity = ".15"; };
+        cover.onload = () => { cover.style.opacity = "1"; };
+        audio.src = rootAsset(song.audioUrl);
+        elapsed.textContent = "00:00";
+        duration.textContent = "00:00";
+        seek.value = "0";
+        seek.disabled = true;
+        renderList();
+      };
+
+      const playCurrent = async () => {
+        try {
+          await audio.play();
+          note.textContent = "در حال پخش؛ آهنگ بعدی به‌صورت خودکار اجرا می‌شود.";
+        } catch (error) {
+          setPlayingUI(false);
+          note.textContent = "برای شروع پخش، دکمهٔ پخش را لمس کنید. اگر خطا ادامه داشت، فایل صوتی را بررسی می‌کنیم.";
+        }
+      };
+
+      const selectTrack = async (index, shouldPlay) => {
+        if (!songs.length) return;
+        currentIndex = (index + songs.length) % songs.length;
+        updateCurrentTrack();
+        if (shouldPlay) await playCurrent();
+        else {
+          audio.pause();
+          setPlayingUI(false);
+          note.textContent = "آهنگ انتخاب شد؛ برای شنیدن، دکمهٔ پخش را بزنید.";
+        }
+      };
+
+      const playNext = async () => {
+        if (!songs.length) return;
+        currentIndex = (currentIndex + 1) % songs.length;
+        updateCurrentTrack();
+        await playCurrent();
+      };
+
+      const playPrevious = async () => {
+        if (!songs.length) return;
+        if (audio.currentTime > 3) {
+          audio.currentTime = 0;
+          return;
+        }
+        currentIndex = (currentIndex - 1 + songs.length) % songs.length;
+        updateCurrentTrack();
+        await playCurrent();
+      };
+
+      playBtn.addEventListener("click", async () => {
+        if (!songs.length) return;
+        if (audio.paused) {
+          if (!audio.src) updateCurrentTrack();
+          await playCurrent();
+        } else {
+          audio.pause();
+          note.textContent = "پخش متوقف شد.";
+        }
+      });
+
+      nextBtn.addEventListener("click", playNext);
+      prevBtn.addEventListener("click", playPrevious);
+      volume.addEventListener("input", () => { audio.volume = Number(volume.value); });
+      audio.volume = Number(volume.value);
+
+      audio.addEventListener("play", () => { setPlayingUI(true); renderList(); });
+      audio.addEventListener("pause", () => { setPlayingUI(false); renderList(); });
+      audio.addEventListener("ended", playNext);
+      audio.addEventListener("loadedmetadata", () => {
+        duration.textContent = formatTime(audio.duration);
+        seek.disabled = !Number.isFinite(audio.duration) || audio.duration <= 0;
+      });
+      audio.addEventListener("timeupdate", () => {
+        elapsed.textContent = formatTime(audio.currentTime);
+        if (!seeking && Number.isFinite(audio.duration) && audio.duration > 0) {
+          seek.value = String(Math.round((audio.currentTime / audio.duration) * 1000));
+        }
+      });
+      audio.addEventListener("error", () => {
+        if (!audio.src) return;
+        note.textContent = "بارگذاری این آهنگ با خطا روبه‌رو شد؛ آهنگ بعدی را امتحان کنید.";
+      });
+
+      seek.addEventListener("input", () => {
+        seeking = true;
+        if (Number.isFinite(audio.duration) && audio.duration > 0) {
+          elapsed.textContent = formatTime((Number(seek.value) / 1000) * audio.duration);
+        }
+      });
+      seek.addEventListener("change", () => {
+        if (Number.isFinite(audio.duration) && audio.duration > 0) {
+          audio.currentTime = (Number(seek.value) / 1000) * audio.duration;
+        }
+        seeking = false;
+      });
+
+      fetch("../data/songs.json", { cache: "no-cache" })
+        .then((response) => {
+          if (!response.ok) throw new Error("songs.json unavailable");
+          return response.json();
+        })
+        .then((data) => {
+          songs = Array.isArray(data.songs)
+            ? data.songs.filter((song) => song && song.title && song.audioUrl)
+            : [];
+          if (!songs.length) throw new Error("No songs available");
+
+          trackCount.textContent = songs.length + " آهنگ";
+          playBtn.disabled = false;
+          nextBtn.disabled = false;
+          prevBtn.disabled = false;
+          updateCurrentTrack();
+          note.textContent = "آمادهٔ پخش؛ برای شروع دکمهٔ پخش را بزنید.";
+        })
+        .catch(() => {
+          list.innerHTML = '<div class="empty-state">فهرست آهنگ‌ها بارگذاری نشد. لطفاً صفحه را دوباره بارگذاری کنید.</div>';
+          note.textContent = "دریافت فهرست آهنگ‌ها ناموفق بود.";
+        });
+    })();
+  </script>
+</body>
+</html>
